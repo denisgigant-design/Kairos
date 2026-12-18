@@ -1,4 +1,4 @@
-import {collection,parts,euro} from './products.js';
+import {collection,parts,euro} from './products.js?v=7a8d759';
 const $=(s,parent=document)=>parent.querySelector(s), $$=(s,parent=document)=>[...parent.querySelectorAll(s)];
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -149,15 +149,15 @@ async function prepare(){
     // Preserve the full watch on software WebGL. Render on demand when idle.
     still=/SwiftShader|llvmpipe|Software Rasterizer|Softpipe/i.test(renderer);
     if(!gl){
-      const {makeLite}=await import('./lite.js');
+      const {makeLite}=await import('./lite.js?v=7a8d759');
       stage=makeLite(first);still=true
     }else{
-      const {makeStage}=await import('./watch.js');
+      const {makeStage}=await import('./watch.js?v=7a8d759');
       stage=await makeStage(canvas,first,gl)
     }
   }catch(err){
     console.warn('Using CSS watch layers',err);
-    const {makeLite}=await import('./lite.js');
+    const {makeLite}=await import('./lite.js?v=7a8d759');
     stage=makeLite(first);still=true
   }
   rendered=first;resize=dirty=needsPaint=true
