@@ -146,7 +146,9 @@ async function prepare(){
     const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
     const info=gl?.getExtension('WEBGL_debug_renderer_info');
     const renderer=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
-    if(!gl||/SwiftShader|llvmpipe|Software Rasterizer|Softpipe/i.test(renderer)){
+    // Preserve the full watch on software WebGL. Render on demand when idle.
+    still=/SwiftShader|llvmpipe|Software Rasterizer|Softpipe/i.test(renderer);
+    if(!gl){
       const {makeLite}=await import('./lite.js');
       stage=makeLite(first);still=true
     }else{
@@ -156,7 +158,7 @@ async function prepare(){
   }catch(err){
     console.warn('Using CSS watch layers',err);
     const {makeLite}=await import('./lite.js');
-    stage=makeLite(first)
+    stage=makeLite(first);still=true
   }
   rendered=first;resize=dirty=needsPaint=true
 }
